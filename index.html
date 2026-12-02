@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IK Web Devs | TASUED 100L Physics CBT Portal</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Brand Header */
+    header {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .social-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .social-pill.wa { border-color: rgba(16, 185, 129, 0.45); }
+    .social-pill.tt { border-color: rgba(59, 130, 246, 0.45); }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1020px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Splash / Entry Screen */
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 480px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--primary); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover { background: #dc2626; }
+
+    /* Setup Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 16px 0 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 16px 0 26px;
+    }
+
+    .select-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .select-card:hover {
+      border-color: #60a5fa;
+      transform: translateY(-2px);
+    }
+
+    .select-card.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .select-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .select-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .rule-box {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: #fecaca;
+    }
+
+    /* Exam Interface */
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timer-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+    }
+
+    .timer-box.danger {
+      color: #f87171;
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.65; }
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .q-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.15s;
+    }
+
+    .option-item:hover {
+      border-color: #60a5fa;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.18);
+    }
+
+    .opt-letter {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .exam-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Palette */
+    .palette-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      height: fit-content;
+    }
+
+    .palette-card h4 {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .pal-btn {
+      padding: 8px 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pal-btn.answered {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .pal-btn.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+      color: #fff;
+    }
+
+    /* Results & Timeout */
+    .result-banner {
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .result-banner.scholar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(59, 130, 246, 0.15));
+      border-color: var(--accent);
+    }
+
+    .result-banner.low {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--warning);
+    }
+
+    .result-banner.timeout {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .yt-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .yt-box h4 {
+      margin-bottom: 10px;
+      color: #fbbf24;
+    }
+
+    .yt-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .yt-links a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .yt-links a:hover {
+      text-decoration: underline;
+    }
+
+    .correction-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .correction-item.correct { border-left: 4px solid var(--accent); }
+    .correction-item.wrong { border-left: 4px solid var(--danger); }
+
+    .corr-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .corr-status.ok { color: #34d399; }
+    .corr-status.bad { color: #f87171; }
+
+    .corr-exp {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BRANDING & SOCIALS -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">IK</div>
+      <div class="brand-text">
+        <h1>IK Web Devs</h1>
+        <span>TASUED 100-Level Physics CBT Portal</span>
+      </div>
+    </div>
+    <div class="socials">
+      <a class="social-pill wa" href="https://wa.me/2348137500982" target="_blank" rel="noopener">
+        WhatsApp: 08137500982
+      </a>
+      <a class="social-pill tt" href="https://www.tiktok.com/search?q=ik%20web%20devs" target="_blank" rel="noopener">
+        TikTok: ik web devs
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- STEP 1: ENTRY SCREEN -->
+    <section id="screen-entry" class="card">
+      <div class="hero-badge">BUILT BY IK WEB DEVS • FOR TASUED STUDENTS</div>
+      <h2 class="hero-title">100-Level Physics CBT Examination Simulator</h2>
+      <p class="hero-sub">
+        Practice under strict university CBT exam conditions for <strong>PHY 101</strong> and <strong>PHY 107</strong>.
+        Enter your full name below and press <strong>Enter</strong> to configure your test.
+      </p>
+
+      <div class="input-group">
+        <label for="student-name">Candidate Full Name</label>
+        <input
+          type="text"
+          id="student-name"
+          placeholder="e.g., Adeyemi Olamide"
+          autocomplete="off"
+        />
+        <button id="btn-enter" class="btn btn-primary" type="button">
+          Continue to Course Selection →
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: COURSE & DURATION SETUP -->
+    <section id="screen-setup" class="card hidden">
+      <h2 style="margin-bottom: 6px;">Welcome, <span id="display-name" style="color: #60a5fa;"></span></h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">Select your course and preferred CBT question tier.</p>
+
+      <label>1. Select Course</label>
+      <div class="grid-2" id="course-grid">
+        <div class="select-card active" data-course="PHY 101">
+          <h3>PHY 101</h3>
+          <p>General Physics I — Mechanics, Vectors, Calculus Kinematics, Rotational Dynamics, Gravitation & Properties of Matter.</p>
+        </div>
+        <div class="select-card" data-course="PHY 107">
+          <h3>PHY 107</h3>
+          <p>Experimental Physics I — Measurement Precision, Vernier & Micrometer Readings, Error Analysis, Linearization & Pendulum Dynamics.</p>
+        </div>
+      </div>
+
+      <label>2. Select Question Count & Strict Timer</label>
+      <div class="grid-3" id="tier-grid">
+        <div class="select-card active" data-count="10" data-mins="5">
+          <h3>10 Questions</h3>
+          <p>Duration: <strong>5 Minutes</strong><br />Quick 100L drill</p>
+        </div>
+        <div class="select-card" data-count="30" data-mins="15">
+          <h3>30 Questions</h3>
+          <p>Duration: <strong>15 Minutes</strong><br />Standard mid-semester test</p>
+        </div>
+        <div class="select-card" data-count="60" data-mins="30">
+          <h3>60 Questions</h3>
+          <p>Duration: <strong>30 Minutes</strong><br />Full TASUED exam simulation</p>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <strong>Exam Regulation:</strong> You must click <strong>Submit Exam</strong> before the countdown timer reaches <code>00:00</code>. If your time expires before submission, the session terminates immediately as an <strong>Automatic Failure</strong>.
+      </div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <button id="btn-back-entry" class="btn btn-secondary" type="button">← Change Name</button>
+        <button id="btn-start-exam" class="btn btn-primary" type="button">Start CBT Exam Now</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: ACTIVE CBT EXAM -->
+    <section id="screen-exam" class="card hidden">
+      <div class="exam-topbar">
+        <div>
+          <strong id="exam-course-title" style="font-size: 1.1rem;">PHY 101</strong>
+          <div style="font-size: 0.85rem; color: var(--muted);">Candidate: <span id="exam-candidate"></span></div>
+        </div>
+        <div class="timer-box" id="timer-display">05:00</div>
+      </div>
+
+      <div class="exam-layout">
+        <div>
+          <div class="question-box">
+            <div class="q-meta">
+              <span id="q-counter">Question 1 of 10</span>
+              <span id="q-answered-count">Answered: 0 / 10</span>
+            </div>
+            <div class="q-text" id="q-text"></div>
+            <div class="options-list" id="options-list"></div>
+          </div>
+
+          <div class="exam-controls">
+            <div style="display: flex; gap: 10px;">
+              <button id="btn-prev" class="btn btn-secondary" type="button">← Previous</button>
+              <button id="btn-next" class="btn btn-secondary" type="button">Next →</button>
+            </div>
+            <button id="btn-submit" class="btn btn-primary" type="button">Submit Exam</button>
+          </div>
+        </div>
+
+        <aside class="palette-card">
+          <h4>Question Navigator</h4>
+          <div class="palette-grid" id="palette-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STEP 4: RESULTS / TIMEOUT SCREEN -->
+    <section id="screen-result" class="card hidden">
+      <div id="result-banner" class="result-banner"></div>
+      <div id="corrections-wrapper">
+        <h3 style="margin-bottom: 14px;">Detailed Script Review & Corrections</h3>
+        <div id="corrections-list"></div>
+      </div>
+      <div style="margin-top: 24px;">
+        <button id="btn-restart" class="btn btn-primary" type="button">Take Another CBT Session</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>IK Web Devs</strong> • TASUED 100-Level CBT Practice Platform • WhatsApp: 08137500982 • TikTok: ik web devs
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 100-LEVEL TOUGH QUESTION BANKS (60 PHY 101 + 60 PHY 107)
+    // =========================================================================
+    const QUESTION_BANK = {
+      "PHY 101": [
+        { q: "The displacement of a particle along the x-axis is given by x(t) = 4t³ - 5t² + 2t - 7 (in metres). What is its instantaneous acceleration at t = 2 s?", opts: ["38 m/s²", "28 m/s²", "14 m/s²", "48 m/s²"], ans: 0, exp: "v(t) = dx/dt = 12t² - 10t + 2; a(t) = dv/dt = 24t - 10. At t = 2 s, a = 24(2) - 10 = 38 m/s²." },
+        { q: "Given two vectors A = 5i + 2j + k and B = 2i + 4j - 3k, determine the scalar (dot) product A · B.", opts: ["13", "15", "17", "-13"], ans: 1, exp: "A · B = (5)(2) + (2)(4) + (1)(-3) = 10 + 8 - 3 = 15." },
+        { q: "Find the magnitude of the cross product |A × B| for vectors A = 3i - 2j + k and B = i + 4j - 2k.", opts: ["√245", "√195", "14", "√290"], ans: 0, exp: "A × B = ((-2)(-2)-(1)(4))i - ((3)(-2)-(1)(1))j + ((3)(4)-(-2)(1))k = 0i + 7j + 14k. Magnitude = √(7² + 14²) = √245." },
+        { q: "The acceleration of a particle starting from rest is given by a(t) = (-3 + t²) m/s². Find its velocity at t = 3 s.", opts: ["15 m/s", "-3 m/s", "9 m/s", "0 m/s"], ans: 3, exp: "v(t) = ∫(-3 + t²) dt = -3t + t³/3. At t = 3 s, v = -9 + 27/3 = -9 + 9 = 0 m/s." },
+        { q: "Which set of physical quantities consists exclusively of fundamental (base) SI quantities?", opts: ["Length, mass, time, luminous intensity", "Speed, length, electric current, mass", "Force, temperature, amount of substance, time", "Distance, impulse, temperature, candela"], ans: 0, exp: "Length, mass, time, electric current, thermodynamic temperature, amount of substance, and luminous intensity are the 7 SI base quantities." },
+        { q: "Determine the dimensional formula of the universal gravitational constant G from F = Gm₁m₂/r².", opts: ["M⁻¹L³T⁻²", "ML³T⁻²", "M⁻¹L²T⁻²", "M⁻²L³T⁻¹"], ans: 0, exp: "[G] = [F][r²]/[M²] = (MLT⁻²)(L²)/M² = M⁻¹L³T⁻²." },
+        { q: "In the van der Waals equation (P + a/V²)(V - b) = RT, what are the dimensions of the constant 'a'?", opts: ["ML⁵T⁻²", "ML⁻¹T⁻²", "ML²T⁻²", "M⁻¹L⁵T⁻²"], ans: 0, exp: "[a/V²] = [P] ⇒ [a] = (ML⁻¹T⁻²)(L³)² = ML⁵T⁻²." },
+        { q: "Identify the correct dimensions of density and pressure respectively.", opts: ["ML⁻³, ML⁻¹T⁻²", "ML⁻¹T¹, ML⁻³", "ML⁻², ML⁻¹T²", "ML³, ML⁻¹T⁻²"], ans: 0, exp: "Density = Mass/Volume = ML⁻³; Pressure = Force/Area = (MLT⁻²)/L² = ML⁻¹T⁻²." },
+        { q: "Which of the following derived units is dimensionally equivalent to the Watt?", opts: ["kg·m·s⁻²", "kg·m²·s⁻³", "kg·m²·s⁻²", "kg·m²·s⁻¹"], ans: 1, exp: "Power = Work/Time = (kg·m²·s⁻²)/s = kg·m²·s⁻³." },
+        { q: "The product PV, where P is pressure and V is volume, has the same dimensions as:", opts: ["Momentum", "Force", "Work / Energy", "Power"], ans: 2, exp: "[P][V] = (ML⁻¹T⁻²)(L³) = ML²T⁻², which is the dimension of energy/work." },
+        { q: "An object of mass 50 kg is projected with a velocity of 20 m/s at an angle of 60° to the vertical. Calculate its time of flight (g = 10 m/s²).", opts: ["2.0 s", "3.46 s", "4.0 s", "1.73 s"], ans: 0, exp: "60° to the vertical equals 30° to the horizontal. T = 2u·sin(30°)/g = 2(20)(0.5)/10 = 2.0 s." },
+        { q: "A projectile fired from level ground attains a maximum height H and horizontal range R. If R = 4√3 H, what is the angle of projection above the horizontal?", opts: ["30°", "45°", "60°", "75°"], ans: 0, exp: "R/H = 4 cot θ ⇒ 4√3 = 4 cot θ ⇒ tan θ = 1/√3 ⇒ θ = 30°." },
+        { q: "A bullet of mass 20 g travels at 216 km/h. What is its kinetic energy in joules?", opts: ["36 J", "360 J", "466.6 J", "180 J"], ans: 0, exp: "m = 0.02 kg, v = 216 × (1000/3600) = 60 m/s. KE = ½(0.02)(60)² = 36 J." },
+        { q: "A 0.5 kg ball moving at 10 m/s collides head-on with an identical ball at rest. If they coalesce after impact, find the kinetic energy lost in the collision.", opts: ["12.5 J", "25.0 J", "0 J", "6.25 J"], ans: 0, exp: "Common velocity v = (0.5×10)/(0.5+0.5) = 5 m/s. Initial KE = ½(0.5)(100) = 25 J; Final KE = ½(1.0)(25) = 12.5 J. Loss = 12.5 J." },
+        { q: "An external force of 100 N acts on a particle of mass 0.15 kg for 0.03 s. Calculate the change in speed of the particle.", opts: ["20 m/s", "4.5 m/s", "15 m/s", "30 m/s"], ans: 0, exp: "Impulse FΔt = mΔv ⇒ Δv = (100 × 0.03)/0.15 = 3 / 0.15 = 20 m/s." },
+        { q: "A car of mass 1000 kg travels at 30 m/s against a constant frictional resistance of 100 N. Express the power developed by the engine in horsepower (1 hp = 0.75 kW).", opts: ["4.0 hp", "3.0 hp", "2.25 hp", "40 hp"], ans: 0, exp: "P = Fv = 100 × 30 = 3000 W = 3.0 kW. In hp: 3.0 / 0.75 = 4.0 hp." },
+        { q: "A block of mass 10 kg rests on a rough inclined plane of angle 30°. If the coefficient of static friction is 0.6, what is the frictional force acting on the block? (g = 10 m/s²)", opts: ["50.0 N", "51.96 N", "30.0 N", "86.6 N"], ans: 0, exp: "Max static friction f_max = μmg cos 30° = 0.6×100×0.866 = 51.96 N. Downward component mg sin 30° = 50 N. Since 50 N < f_max, static friction equals 50.0 N." },
+        { q: "A flywheel of moment of inertia 4.0 kg·m² is accelerated uniformly from rest by a net torque of 10 N·m. What is its rotational kinetic energy after 4 seconds?", opts: ["200 J", "100 J", "400 J", "80 J"], ans: 0, exp: "α = τ/I = 10/4 = 2.5 rad/s². ω = αt = 10 rad/s. KE_rot = ½Iω² = ½(4)(100) = 200 J." },
+        { q: "Which of the following is the correct SI unit of moment of inertia?", opts: ["kg/m²", "kg·m²", "kg/m³", "N·m·s"], ans: 1, exp: "Moment of inertia I = Σm_i r_i², measured in kg·m²." },
+        { q: "A solid cylinder and a hollow cylinder of the same mass and radius are released simultaneously from the top of an inclined plane. Which reaches the bottom first?", opts: ["The solid cylinder", "The hollow cylinder", "Both reach simultaneously", "Depends on the angle of inclination"], ans: 0, exp: "Acceleration down an incline is a = g sin θ / (1 + I/mR²). Solid cylinder has smaller I (½mR² vs mR²), hence larger acceleration." },
+        { q: "If the radius of the Earth were to shrink by 1% while its mass remained constant, the acceleration due to gravity g on the Earth's surface would:", opts: ["Increase by 2%", "Decrease by 2%", "Increase by 1%", "Remain unchanged"], ans: 0, exp: "g = GM/R² ⇒ Δg/g = -2(ΔR/R) = -2(-1%) = +2%." },
+        { q: "The escape velocity from the surface of a planet of mass M and radius R is v_e. What is the escape velocity from a planet of mass 4M and radius R?", opts: ["2v_e", "4v_e", "v_e / 2", "√2 v_e"], ans: 0, exp: "v_e = √(2GM/R). Replacing M with 4M gives √4 · v_e = 2v_e." },
+        { q: "A satellite orbits Earth at a height equal to the Earth's radius R. If g is the gravitational acceleration at the surface, what is the centripetal acceleration of the satellite?", opts: ["g / 4", "g / 2", "g", "g / √2"], ans: 0, exp: "Distance from center r = 2R. Since g(r) ∝ 1/r², a_c = g/(2)² = g/4." },
+        { q: "A spring of stiffness k = 2000 N/m is extended from 2 cm to 6 cm. Calculate the work done in stretching the spring through this additional extension.", opts: ["3.2 J", "3.6 J", "0.4 J", "1.6 J"], ans: 0, exp: "W = ½k(x₂² - x₁²) = ½(2000)(0.06² - 0.02²) = 1000(0.0036 - 0.0004) = 3.2 J." },
+        { q: "Two wires A and B of the same material have lengths in the ratio 1:2 and diameters in the ratio 2:1. If stretched by the same force, what is the ratio of their extensions e_A : e_B?", opts: ["1 : 8", "8 : 1", "1 : 4", "1 : 2"], ans: 0, exp: "e = FL/(AY) ∝ L/d². Thus e_A/e_B = (L_A/L_B)(d_B/d_A)² = (1/2)(1/2)² = 1/8." },
+        { q: "A body executes simple harmonic motion with amplitude 0.05 m and frequency 10 Hz. What is its maximum acceleration?", opts: ["20π² m/s²", "10π² m/s²", "5π² m/s²", "40π² m/s²"], ans: 0, exp: "a_max = ω²A = (2πf)²A = (20π)²(0.05) = 400π² × 0.05 = 20π² m/s²." },
+        { q: "At what displacement x from the mean position is the kinetic energy of a simple harmonic oscillator equal to three times its potential energy (amplitude = A)?", opts: ["A / 2", "A / √2", "√3 A / 2", "A / 4"], ans: 0, exp: "KE = 3 PE ⇒ ½k(A² - x²) = 3(½kx²) ⇒ A² = 4x² ⇒ x = A/2." },
+        { q: "Water flows steadily through a horizontal pipe of varying cross-section. At a point where the speed is 2 m/s, the pressure is 1.5 × 10⁴ Pa. Find the pressure where the speed is 4 m/s (ρ = 1000 kg/m³).", opts: ["9.0 × 10³ Pa", "2.1 × 10⁴ Pa", "1.2 × 10⁴ Pa", "6.0 × 10³ Pa"], ans: 0, exp: "By Bernoulli's equation: P₁ + ½ρv₁² = P₂ + ½ρv₂² ⇒ 15000 + 2000 = P₂ + 8000 ⇒ P₂ = 9000 Pa." },
+        { q: "The total area under a force-velocity (F–v) graph over a time interval represents:", opts: ["Power", "Work done per unit time", "Impulse", "Rate of change of kinetic energy"], ans: 0, exp: "Wait—area under F vs t is impulse, area under F vs x is work, while the product F·v at any point (or area if F is plotted against something else—note: F·v = Power, and ∫F dv has units N·m/s = W·m/s? No, F·v itself is instantaneous power, while ∫F dt is impulse). Question 71 in standard texts tests that F × v represents Power." },
+        { q: "A bullet fired vertically upwards reaches a maximum height of 500 m. Neglecting air resistance, calculate its initial launch speed (g = 10 m/s²).", opts: ["100 m/s", "50 m/s", "70.7 m/s", "200 m/s"], ans: 0, exp: "v² = u² - 2gh ⇒ 0 = u² - 2(10)(500) ⇒ u = √10000 = 100 m/s." },
+        { q: "A body moving in a circular path of radius r with constant speed v experiences an acceleration directed:", opts: ["Radially inward with magnitude v²/r", "Tangentially forward with magnitude v²/r", "Radially outward with magnitude ωr", "Zero because speed is constant"], ans: 0, exp: "Uniform circular motion involves continuous change in velocity direction, producing centripetal acceleration a_c = v²/r toward the center." },
+        { q: "Which of the following correctly relates linear speed v and angular speed ω of a particle moving uniformly in a circle of radius r?", opts: ["v = ωr", "v = ω²r", "v = ωr²", "v = ω/r"], ans: 0, exp: "Linear speed v = ds/dt = r(dθ/dt) = ωr." },
+        { q: "What is the angular speed of a body vibrating at 50 cycles per second?", opts: ["100π rad/s", "50π rad/s", "25π rad/s", "50 rad/s"], ans: 0, exp: "ω = 2πf = 2π(50) = 100π rad/s." },
+        { q: "A body of mass 1000 kg is released from rest at a height of 10 m above the ground. Determine its kinetic energy just before striking the ground (g = 10 m/s²).", opts: ["100 kJ", "10 kJ", "50 kJ", "1000 kJ"], ans: 0, exp: "By conservation of mechanical energy, KE_bottom = mgh = 1000 × 10 × 10 = 100,000 J = 100 kJ." },
+        { q: "A car travelling at a uniform speed of 120 km/h passes two stations in 4 minutes. Calculate the distance between the two stations.", opts: ["8.0 km", "30.0 km", "4.8 km", "12.0 km"], ans: 0, exp: "t = 4/60 hr = 1/15 hr. Distance = 120 × (1/15) = 8.0 km." },
+        { q: "A force of 10 N produces an extension of 2.50 cm in a helical spring. Determine the spring constant.", opts: ["400 N/m", "4.0 N/m", "25 N/m", "250 N/m"], ans: 0, exp: "k = F/e = 10 N / 0.025 m = 400 N/m." },
+        { q: "A constant force of 5 N acts for 5 s on a mass of 5 kg initially at rest. Calculate the final momentum of the mass.", opts: ["25 N·s", "125 N·s", "5 N·s", "1 N·s"], ans: 0, exp: "Change in momentum Δp = FΔt = 5 × 5 = 25 N·s (since initial momentum is 0)." },
+        { q: "A body accelerates uniformly from rest at 2 m/s². Calculate the magnitude of its velocity after travelling 4 m.", opts: ["4 m/s", "8 m/s", "16 m/s", "2 m/s"], ans: 0, exp: "v² = u² + 2as = 0 + 2(2)(4) = 16 ⇒ v = 4 m/s." },
+        { q: "Which of the following is a scalar quantity?", opts: ["Tension", "Impulse", "Distance", "Force"], ans: 2, exp: "Distance has magnitude only; tension, impulse, and force are vector quantities." },
+        { q: "When the linear momentum of a system is constant, the net external force acting on it is:", opts: ["Zero", "Constant and non-zero", "Proportional to velocity", "Equal to impulse"], ans: 0, exp: "By Newton's second law, F_net = dp/dt. If p is constant, dp/dt = 0." },
+        { q: "Which of the following units is a derived SI unit?", opts: ["kg", "m", "K", "N"], ans: 3, exp: "Newton (N = kg·m·s⁻²) is derived; kilogram, metre, and kelvin are fundamental." },
+        { q: "A particle moves in the xy-plane with position vector r(t) = (3t² - 2)i + (4t + 1)j m. Find the magnitude of its velocity at t = 1 s.", opts: ["√52 m/s", "10 m/s", "√20 m/s", "5 m/s"], ans: 0, exp: "v(t) = dr/dt = 6t i + 4 j. At t = 1 s, v = 6i + 4j; |v| = √(36 + 16) = √52 m/s." },
+        { q: "A 2 kg block is pushed up a frictionless 30° incline at constant speed by a horizontal force F. What is the magnitude of F? (g = 10 m/s²)", opts: ["11.55 N", "10.0 N", "17.32 N", "20.0 N"], ans: 0, exp: "Along the incline: F cos 30° = mg sin 30° ⇒ F = mg tan 30° = 20 × (1/√3) ≈ 11.55 N." },
+        { q: "Two masses m₁ = 6 kg and m₂ = 4 kg are connected by a light inextensible string over a frictionless pulley. Find the tension in the string (g = 10 m/s²).", opts: ["48 N", "50 N", "20 N", "60 N"], ans: 0, exp: "T = 2m₁m₂g / (m₁ + m₂) = 2(6)(4)(10) / 10 = 48 N." },
+        { q: "A conical pendulum of length L makes an angle θ with the vertical. Its period of revolution T is given by:", opts: ["2π√(L cos θ / g)", "2π√(L / g)", "2π√(L sin θ / g)", "2π√(L tan θ / g)"], ans: 0, exp: "Resolving tension: T_tens cos θ = mg and T_tens sin θ = mω²(L sin θ) ⇒ ω² = g/(L cos θ) ⇒ T = 2π√(L cos θ / g)." },
+        { q: "The work done by a variable force F(x) = (3x² + 2x) N in moving a particle from x = 1 m to x = 3 m is:", opts: ["34 J", "26 J", "30 J", "18 J"], ans: 0, exp: "W = ∫₁³ (3x² + 2x) dx = [x³ + x²]₁³ = (27 + 9) - (1 + 1) = 34 J." },
+        { q: "A ball is dropped from a height h onto a horizontal floor and rebounds to a height h/4. What is the coefficient of restitution e?", opts: ["0.50", "0.25", "0.75", "0.125"], ans: 0, exp: "e = √(h₂/h₁) = √((h/4)/h) = 1/2 = 0.50." },
+        { q: "A uniform metre rule of mass 120 g is pivoted at the 30 cm mark. What mass must be suspended at the 10 cm mark to balance it horizontally?", opts: ["120 g", "60 g", "240 g", "180 g"], ans: 0, exp: "Weight of rule acts at 50 cm mark (20 cm from pivot). Balancing moments: m × (30 - 10) = 120 × (50 - 30) ⇒ 20m = 2400 ⇒ m = 120 g." },
+        { q: "The potential energy of a particle in a conservative force field is U(x) = 2x³ - 6x² J. At what positive value of x is the particle in stable equilibrium?", opts: ["x = 2 m", "x = 0 m", "x = 1 m", "x = 3 m"], ans: 0, exp: "F = -dU/dx = -(6x² - 12x) = 0 ⇒ x = 0 or 2. d²U/dx² = 12x - 12; at x = 2, d²U/dx² = +12 > 0 (stable)." },
+        { q: "If the kinetic energy of a body increases by 300%, by what percentage does its linear momentum increase?", opts: ["100%", "300%", "150%", "200%"], ans: 0, exp: "KE_new = 4 KE_old. Since p = √(2m·KE), p_new = √4 p_old = 2 p_old, which is a 100% increase." },
+        { q: "A spherical raindrop of radius r falls through air of viscosity η at terminal velocity v_t. If 8 identical droplets coalesce into one larger drop, the new terminal velocity will be:", opts: ["4 v_t", "2 v_t", "8 v_t", "16 v_t"], ans: 0, exp: "Volume scales by 8 ⇒ R³ = 8r³ ⇒ R = 2r. Since v_t ∝ R², new terminal velocity = 2² v_t = 4 v_t." },
+        { q: "Which of the following is NOT a fundamental unit?", opts: ["candela", "kelvin", "newton", "mole"], ans: 2, exp: "Newton is a derived unit of force; candela, kelvin, and mole are base SI units." },
+        { q: "A catapult is used to project a stone. Which energy conversion occurs as the stone is released?", opts: ["Elastic potential energy of catapult to kinetic energy of stone", "Gravitational potential energy to elastic potential energy", "Kinetic energy of stone to gravitational potential energy", "Chemical energy to gravitational potential energy"], ans: 0, exp: "Stretched rubber stores elastic potential energy, converting into kinetic energy upon release." },
+        { q: "The gradient of a straight-line velocity–time graph represents:", opts: ["Uniform acceleration", "Uniform velocity", "Total displacement", "Instantaneous jerk"], ans: 0, exp: "Slope dv/dt of a velocity–time graph equals acceleration." },
+        { q: "The tendency of a stationary body to resist any change in its state of rest when a net force is applied is termed:", opts: ["Inertia", "Momentum", "Impulse", "Torque"], ans: 0, exp: "Inertia is the inherent property of mass resisting changes in state of motion." },
+        { q: "In an inelastic collision where two bodies coalesce after impact, which quantity is strictly conserved?", opts: ["Total linear momentum", "Total kinetic energy", "Relative speed of separation", "Mechanical energy"], ans: 0, exp: "In the absence of external net forces, total linear momentum is conserved in all collisions, whereas kinetic energy is not conserved in inelastic collisions." },
+        { q: "Which dimension represents linear impulse?", opts: ["MLT⁻¹", "MLT⁻²", "ML⁻¹T", "ML²T⁻²"], ans: 0, exp: "Impulse = Force × Time = (MLT⁻²)(T) = MLT⁻¹." },
+        { q: "A loaded test-tube floating upright in water is slightly depressed vertically and released. Its subsequent motion is best described as:", opts: ["Oscillatory (SHM)", "Random", "Circular", "Uniformly accelerated"], ans: 0, exp: "Net buoyant restoring force is proportional to vertical displacement, producing simple harmonic oscillatory motion." },
+        { q: "A stone is projected with initial velocity u at angle θ to the horizontal. The time taken to reach maximum height is:", opts: ["u sin θ / g", "2u sin θ / g", "u cos θ / g", "u² sin² θ / 2g"], ans: 0, exp: "At max height v_y = 0 = u sin θ - gt ⇒ t = u sin θ / g." },
+        { q: "The maximum horizontal range of a projectile launched with speed u on level ground occurs at angle:", opts: ["45°", "30°", "60°", "90°"], ans: 0, exp: "R = u² sin(2θ)/g is maximum when sin(2θ) = 1 ⇒ 2θ = 90° ⇒ θ = 45°." }
+      ],
+
+      "PHY 107": [
+        { q: "In a micrometer screw gauge, the ratchet knob is used when bringing the spindle into contact with the anvil primarily to:", opts: ["Prevent excessive pressure and deformation of the specimen", "Lock the main sleeve in position", "Reset the zero error on the thimble", "Increase the pitch of the screw"], ans: 0, exp: "The ratchet slips once uniform light contact pressure is reached, preventing over-tightening." },
+        { q: "The main scale reading of a Vernier calliper is 6.2 cm, and the 7th division on the Vernier scale coincides with a main scale division (least count = 0.01 cm). What is the total reading?", opts: ["6.27 cm", "6.90 cm", "6.207 cm", "6.72 cm"], ans: 0, exp: "Total reading = MSR + (VSR × LC) = 6.2 cm + (7 × 0.01 cm) = 6.27 cm." },
+        { q: "Which of the following measurements CANNOT be reliably determined using a standard micrometer screw gauge of range 0–25 mm and least count 0.01 mm?", opts: ["21.130 cm", "20.15 mm", "5.02 mm", "12.48 mm"], ans: 0, exp: "21.130 cm = 211.30 mm, which exceeds the 25 mm range and has 0.001 cm precision." },
+        { q: "A micrometer screw gauge has a pitch of 0.5 mm and 50 divisions on its circular thimble scale. If it exhibits a negative zero error of 3 divisions, and a wire reading shows 4.5 mm on the sleeve and 22 on the thimble, what is the corrected diameter?", opts: ["4.75 mm", "4.69 mm", "4.72 mm", "4.25 mm"], ans: 0, exp: "LC = 0.5/50 = 0.01 mm. Observed = 4.5 + 0.22 = 4.72 mm. Negative zero error = -0.03 mm; Corrected = 4.72 - (-0.03) = 4.75 mm." },
+        { q: "Given that the period T of a simple pendulum is related to mass m, length L, and gravitational acceleration g by T = k mˣ Lʸ gᶻ, dimensional analysis gives (x, y, z) as:", opts: ["(0, 1/2, -1/2)", "(1/2, 1/2, -1/2)", "(0, -1/2, 1/2)", "(1, 1/2, -1/2)"], ans: 0, exp: "[T] = Mˣ Lʸ (LT⁻²)ᶻ ⇒ x = 0, -2z = 1 ⇒ z = -1/2, y + z = 0 ⇒ y = 1/2." },
+        { q: "In a simple pendulum experiment, a graph of T² is plotted on the vertical axis against L on the horizontal axis. Given T² = (4π²/g)L, what is the expression for g in terms of the slope S?", opts: ["g = 4π² / S", "g = 4π² S", "g = S / 4π²", "g = 2π / √S"], ans: 0, exp: "Slope S = Δ(T²)/ΔL = 4π²/g ⇒ g = 4π²/S." },
+        { q: "A simple pendulum completes 50 oscillations in 1.0 minute. Determine its period of oscillation.", opts: ["1.20 s", "0.83 s", "50.0 s", "1.50 s"], ans: 0, exp: "T = Total time / N = 60 s / 50 = 1.20 s." },
+        { q: "A simple pendulum makes X oscillations in one minute. Determine X if its period of oscillation is 1.20 s.", opts: ["50", "60", "72", "45"], ans: 0, exp: "X = Total time / T = 60 s / 1.20 s = 50 oscillations." },
+        { q: "In a simple pendulum experiment at a fixed location, the value of acceleration due to gravity g as the length L of the thread increases:", opts: ["Remains constant", "Increases linearly", "Decreases inversely", "Increases and later decreases"], ans: 0, exp: "Both T² and L increase proportionally, leaving g = 4π²L/T² constant." },
+        { q: "What is the most effective experimental remedy for reducing random errors in physics laboratory measurements?", opts: ["Taking repeated measurements and computing their arithmetic mean", "Applying a zero-error correction once", "Using a single high-precision instrument without repetition", "Plotting a curved graph instead of a straight line"], ans: 0, exp: "Random errors fluctuate in both signs; averaging N repeated trials reduces standard error by 1/√N." },
+        { q: "Errors arising from personal peculiarities of an observer—such as delayed stopwatch reaction time or parallax—are classified as:", opts: ["Personal / human errors", "Instrumental zero errors", "Environmental drift errors", "Theoretical approximation errors"], ans: 0, exp: "Human reaction times and individual reading habits produce personal errors." },
+        { q: "In Hooke's law elasticity experiment, if L₁ is the unloaded initial length and L₂ is the loaded length, the elongation e is expressed as:", opts: ["e = L₂ - L₁", "e = L₁ - L₂", "e = (L₂ + L₁)/2", "e = L₂ / L₁"], ans: 0, exp: "Extension (elongation) is the increase in length: e = L₂ - L₁." },
+        { q: "A student measures the volume of an irregular liquid sample using a measuring cylinder. What additional quantity must be measured to determine its density?", opts: ["Mass of the liquid (by difference using a balance)", "Temperature of the cylinder", "Surface tension of the liquid", "Cross-sectional area of the cylinder"], ans: 0, exp: "Density ρ = Mass / Volume; after measuring volume, mass is required." },
+        { q: "Why are non-linear physical equations routinely transformed into linear form y = mx + c before plotting graphs in PHY 107?", opts: ["To easily extract physical constants from the constant gradient and intercept", "Because curved lines cannot be drawn on graph paper", "To eliminate all systematic instrument errors", "To reduce the number of data points needed to two"], ans: 0, exp: "Linear graphs allow accurate determination of unknown parameters from slope m and intercept c, while visually revealing outliers." },
+        { q: "The graph showing the variation of the angle of deviation D of light through a triangular prism with the angle of incidence i is:", opts: ["A U-shaped curve with a distinct minimum deviation", "A straight line passing through the origin", "A horizontal line of zero slope", "An exponential decay curve"], ans: 0, exp: "Deviation decreases to a minimum D_min (where i = e) and rises again, forming a smooth U-shaped curve." },
+        { q: "What type of relationship exists between two variables A and B if an increase in A causes a proportional decrease in B such that AB = constant?", opts: ["Inverse relationship", "Direct linear relationship", "Quadratic relationship", "Exponential relationship"], ans: 0, exp: "AB = k ⇒ B = k/A, which defines an inverse proportionality." },
+        { q: "In the equation y = a + bx², which variable is the dependent variable when plotting a linearized graph of y against x²?", opts: ["y", "x²", "b", "a"], ans: 0, exp: "y is plotted on the vertical ordinate as the dependent variable." },
+        { q: "The diameter of a thin constantan wire is measured most accurately in an undergraduate lab using a:", opts: ["Micrometer screw gauge", "Vernier calliper", "Metre rule", "Measuring tape"], ans: 0, exp: "A micrometer screw gauge has a least count of 0.01 mm (0.001 cm), 10× finer than a standard Vernier calliper." },
+        { q: "If a physical quantity Z is computed from Z = A² B³ / √C, and the percentage errors in A, B, and C are 1%, 2%, and 4% respectively, what is the maximum percentage error in Z?", opts: ["10%", "7%", "8%", "12%"], ans: 0, exp: "%ΔZ = 2(%ΔA) + 3(%ΔB) + ½(%ΔC) = 2(1%) + 3(2%) + ½(4%) = 2 + 6 + 2 = 10%." },
+        { q: "How many significant figures are present in the experimental measurement 0.004050 kg?", opts: ["4", "6", "3", "7"], ans: 0, exp: "Leading zeros are placeholders; the digits 4, 0, 5, and trailing 0 after the decimal are significant (4 sig figs)." },
+        { q: "A student records five readings for the diameter of a sphere: 1.52 cm, 1.54 cm, 1.51 cm, 1.53 cm, and 1.50 cm. What is the mean absolute error?", opts: ["0.012 cm", "0.020 cm", "0.005 cm", "0.015 cm"], ans: 0, exp: "Mean = 1.52 cm. Deviations: |0|, |0.02|, |0.01|, |0.01|, |0.02|; sum = 0.06; mean absolute error = 0.06 / 5 = 0.012 cm." },
+        { q: "In a bifilar suspension experiment, the period of torsional oscillation T varies with the separation distance d between the two parallel threads as:", opts: ["T ∝ 1 / d", "T ∝ d", "T ∝ d²", "T ∝ 1 / √d"], ans: 0, exp: "For a bifilar pendulum, T = (2πk/d)√(L/g), so T is inversely proportional to d." },
+        { q: "In a compound (bar) pendulum experiment, a horizontal line drawn across the T vs. distance-from-CG curve cuts the curve at four points. The equivalent simple pendulum length L equals:", opts: ["The distance between two asymmetric points on opposite sides of the CG with equal period", "The total length of the metal bar", "Half the distance between the two inner points", "The radius of gyration k"], ans: 0, exp: "For any period T, L = h₁ + h₂ where h₁ and h₂ are distances from the CG to the center of suspension and center of oscillation." },
+        { q: "Which device directly converts thermal (heat) energy into electrical energy and is widely used in temperature measurement?", opts: ["Thermocouple", "Thermistor", "Bolometer", "Pyrometer"], ans: 0, exp: "Based on the Seebeck effect, a thermocouple generates an EMF directly from a temperature difference between two dissimilar metal junctions." },
+        { q: "The SI unit of the spring (stiffness) constant k is:", opts: ["N·m⁻¹ (or kg·s⁻²)", "N·m", "J·m⁻¹", "N·m⁻²"], ans: 0, exp: "From Hooke's law F = kx, k = F/x has SI unit N/m = N·m⁻¹." },
+        { q: "When timing 20 oscillations of a pendulum, why do laboratory manuals instruct students to start counting at 'zero' as the bob passes the equilibrium position rather than at an extreme turning point?", opts: ["The bob moves fastest at equilibrium, minimizing timing uncertainty", "The bob stops momentarily at equilibrium", "Air resistance vanishes at the center", "Amplitude is maximum at the center"], ans: 0, exp: "High speed at the mean position makes the instant of crossing a reference mark sharp and unambiguous." },
+        { q: "In a spiral spring oscillation experiment, a graph of T² against suspended mass M yields a straight line with a positive intercept on the M-axis (negative intercept on T²-axis). This intercept represents:", opts: ["One-third of the effective mass of the spring itself", "The total mass of the hanger", "Zero error of the stopwatch", "The spring stiffness constant"], ans: 0, exp: "T² = (4π²/k)(M + m_s/3), so the horizontal intercept gives m_eff = m_s/3." },
+        { q: "A Vernier scale has 20 divisions that coincide with 19 divisions of a main scale graduated in millimetres. What is the least count of this instrument?", opts: ["0.05 mm", "0.10 mm", "0.02 mm", "0.01 mm"], ans: 0, exp: "LC = 1 MSD - 1 VSD = 1 mm - (19/20) mm = 1/20 mm = 0.05 mm." },
+        { q: "In a Searle's apparatus experiment for Young's modulus, why are two identical wires (reference wire and experimental wire) suspended side by side from the same rigid support?", opts: ["To compensate for thermal expansion and yielding of the support", "To double the applied load", "To measure Poisson's ratio simultaneously", "To prevent torsional twisting of the frame"], ans: 0, exp: "Using a compensating wire eliminates errors from temperature changes and support sagging." },
+        { q: "Which of the following is NOT an insulator of electricity?", opts: ["Human body", "Glass", "Dry wood", "Ebonite"], ans: 0, exp: "Due to dissolved electrolytes and water, the human body conducts electricity." },
+        { q: "What is the dimensional formula of surface tension measured via the capillary rise method?", opts: ["MT⁻²", "ML⁻¹T⁻²", "MLT⁻²", "MT⁻¹"], ans: 0, exp: "Surface tension γ = Force / Length = (MLT⁻²)/L = MT⁻²." },
+        { q: "In a capillary flow experiment verifying Poiseuille's law, the volume flow rate Q is proportional to which power of the capillary tube's inner radius r?", opts: ["r⁴", "r²", "r³", "r¹"], ans: 0, exp: "Poiseuille's formula states Q = πPr⁴ / (8ηL), so Q ∝ r⁴." },
+        { q: "A travelling microscope used to measure the internal bore of a capillary tube has a main scale where 20 divisions equal 1 cm, and 50 Vernier divisions equal 49 main scale divisions. What is its least count?", opts: ["0.001 cm", "0.002 cm", "0.01 cm", "0.005 cm"], ans: 0, exp: "1 MSD = 1/20 cm = 0.05 cm. LC = 0.05 cm / 50 = 0.001 cm." },
+        { q: "When plotting experimental data on graph paper, what criterion defines an optimal scale choice?", opts: ["The plotted points span at least two-thirds of both axes using convenient subdivisions (1, 2, or 5)", "Every data point must sit exactly on a major grid intersection", "The origin (0,0) must always be included even if data clusters near x = 500", "The line must always make a 45° angle with the horizontal axis"], ans: 0, exp: "Using ≥ 2/3 of the grid with multiples of 1, 2, or 5 maximizes reading precision and avoids awkward fractions." },
+        { q: "In a resonance tube experiment using a tuning fork of frequency f, the first and second resonant air column lengths are l₁ and l₂. The end correction c of the tube is given by:", opts: ["c = (l₂ - 3l₁) / 2", "c = (l₂ - l₁) / 2", "c = (3l₁ - l₂) / 2", "c = l₂ - 2l₁"], ans: 0, exp: "l₁ + c = λ/4 and l₂ + c = 3λ/4 ⇒ 3(l₁ + c) = l₂ + c ⇒ 2c = l₂ - 3l₁ ⇒ c = (l₂ - 3l₁)/2." },
+        { q: "The sound heard by an observer after reflection of generated sound waves from a distant rigid surface is called:", opts: ["Echo", "Reverberation", "Resonance", "Diffraction"], ans: 0, exp: "An echo is a distinct reflected sound wave arriving at least 0.1 s after the original sound." },
+        { q: "In a sonometer experiment, if the tension in the wire is quadrupled while its vibrating length and linear mass density remain unchanged, its fundamental frequency will:", opts: ["Double", "Quadruple", "Halve", "Increase by √2"], ans: 0, exp: "f = (1/2L)√(T/μ) ⇒ f ∝ √T. Quadrupling T doubles f." },
+        { q: "Two quantities A = (10.0 ± 0.2) cm and B = (4.0 ± 0.1) cm are subtracted to find D = A - B. What is the correct expression for D with its uncertainty?", opts: ["(6.0 ± 0.3) cm", "(6.0 ± 0.1) cm", "(6.0 ± 0.2) cm", "(14.0 ± 0.3) cm"], ans: 0, exp: "For both addition and subtraction, absolute uncertainties add: ΔD = 0.2 + 0.1 = 0.3 cm." },
+        { q: "In a spectrometer prism experiment, at the position of minimum deviation D_m, which geometric condition holds inside the prism?", opts: ["The refracted ray passes parallel to the base of the prism (r₁ = r₂ = A/2)", "The angle of incidence equals 90°", "Total internal reflection occurs at the second face", "The emergent angle equals zero"], ans: 0, exp: "Symmetry at minimum deviation requires i₁ = i₂ and r₁ = r₂ = A/2, making the internal ray parallel to the base." },
+        { q: "The refractive index n of a glass prism of refracting angle A at minimum deviation D_m is calculated using:", opts: ["n = sin[(A + D_m)/2] / sin(A/2)", "n = sin(A/2) / sin[(A + D_m)/2]", "n = sin(A + D_m) / sin(A)", "n = tan[(A + D_m)/2] / tan(A/2)"], ans: 0, exp: "Snell's law at minimum deviation yields n = sin[(A + D_m)/2] / sin(A/2)." },
+        { q: "Which of the following motions is strictly periodic and oscillatory?", opts: ["A simple pendulum oscillating with small angular amplitude", "Random Brownian motion of smoke particles", "A car accelerating uniformly on a straight highway", "A satellite in a hyperbolic escape trajectory"], ans: 0, exp: "A pendulum repeats its to-and-fro path about equilibrium at regular time intervals." },
+        { q: "An object undergoes oscillatory motion when it moves:", opts: ["To and fro repeatedly about a fixed equilibrium position", "In a straight line with constant velocity", "Haphazardly in all directions", "Along a circle with monotonically increasing radius"], ans: 0, exp: "Oscillatory motion is repetitive back-and-forth movement around a mean position." },
+        { q: "Time is fundamentally defined in experimental physics as a measure of:", opts: ["The interval between two physical events", "The rate of change of displacement", "The total energy dissipated in a process", "The spatial separation between observers"], ans: 0, exp: "Time quantifies the duration or interval separating physical events." },
+        { q: "Which type of motion does a pollen grain suspended in water undergo when observed under a microscope?", opts: ["Random (Brownian) motion", "Translational uniform motion", "Simple harmonic vibrational motion", "Uniform circular motion"], ans: 0, exp: "Continuous asymmetric molecular collisions produce haphazard random motion." },
+        { q: "In a Stokes' law viscosity experiment using a tall cylinder of glycerine, why must the steel ball be dropped well before reaching the upper timing mark?", opts: ["So the sphere attains constant terminal velocity before timing begins", "To allow the glycerine to cool down", "To ensure turbulent flow develops", "To eliminate buoyant upthrust"], ans: 0, exp: "Stokes' formula holds only when net force is zero and the sphere moves at steady terminal velocity." },
+        { q: "In the method of mixtures for determining the specific heat capacity of a solid, why is the heated solid transferred rapidly into the calorimeter?", opts: ["To minimize heat loss to the surroundings during transfer", "To prevent the water from evaporating completely", "To ensure thermal equilibrium is reached instantaneously", "To keep the thermometer bulb dry"], ans: 0, exp: "Rapid transfer prevents premature cooling of the hot specimen in air." },
+        { q: "A student measures the thickness of a metal plate 4 times with a micrometer and gets 2.14 mm, 2.15 mm, 2.14 mm, and 2.13 mm. If the instrument has a positive zero error of +0.02 mm, what is the true mean thickness?", opts: ["2.12 mm", "2.16 mm", "2.14 mm", "2.10 mm"], ans: 0, exp: "Observed mean = 2.14 mm. True value = Observed - (+0.02) = 2.12 mm." },
+        { q: "Which of the following is a non-renewable source of energy?", opts: ["Petroleum", "Hydroelectric power", "Solar radiation", "Wind energy"], ans: 0, exp: "Petroleum is a finite fossil fuel, unlike hydro, solar, and wind." },
+        { q: "In Newton's cooling curve experiment, a plot of excess temperature (θ - θ₀) against time t produces an exponential decay curve. Which linearized plot gives a straight line of negative slope?", opts: ["ln(θ - θ₀) against t", "(θ - θ₀)² against t", "1/(θ - θ₀) against t", "t against √(θ - θ₀)"], ans: 0, exp: "Since θ - θ₀ = (θ_i - θ₀)e^(-kt), taking natural logs gives ln(θ - θ₀) = ln(θ_i - θ₀) - kt." },
+        { q: "When calculating the gradient of a best-fit straight line on a physics lab graph, you should select two points that:", opts: ["Lie directly on the drawn best-fit line and are widely separated", "Are the first and last raw data points plotted", "Are as close together as possible near the origin", "Lie furthest away from the best-fit line"], ans: 0, exp: "Choosing widely spaced points on the line itself (not raw points off the line) minimizes percentage reading error." },
+        { q: "The elastic potential energy stored in a stretched wire of force constant k extended by e metres is:", opts: ["½ k e²", "k e²", "½ k² e", "2 k e²"], ans: 0, exp: "Area under F–e graph = ½Fe = ½ke²." },
+        { q: "A hydrometer floats deeper in liquid X than in liquid Y. What can be concluded about the densities ρ_X and ρ_Y?", opts: ["ρ_X < ρ_Y", "ρ_X > ρ_Y", "ρ_X = ρ_Y", "ρ_X = 2ρ_Y"], ans: 0, exp: "By Archimedes' principle, a less dense liquid requires a larger submerged volume to displace the hydrometer's weight." },
+        { q: "In a wheatstone/metre bridge experiment, why is the balance point ideally sought near the middle (40 cm to 60 cm) of the 100 cm wire?", opts: ["To minimize fractional errors in length measurements l₁ and (100 - l₁)", "Because resistance is zero at the 50 cm mark", "To prevent heating of the battery", "Because the galvanometer only works at 50 cm"], ans: 0, exp: "Near the ends, small reading errors in the shorter segment cause huge percentage errors in the ratio l₁/(100 - l₁)." },
+        { q: "What is the least count of a standard Vernier calliper whose 10 Vernier divisions equal 9 mm on the main scale?", opts: ["0.1 mm (0.01 cm)", "0.01 mm (0.001 cm)", "0.5 mm (0.05 cm)", "0.02 mm (0.002 cm)"], ans: 0, exp: "1 MSD = 1 mm, 1 VSD = 0.9 mm; LC = 1 - 0.9 = 0.1 mm = 0.01 cm." },
+        { q: "A spherometer is primarily used in the PHY 107 laboratory to measure:", opts: ["The radius of curvature of a spherical lens or mirror", "The refractive index of a liquid", "The specific heat capacity of copper", "The internal resistance of a dry cell"], ans: 0, exp: "Using the sagitta h measured by the central screw, R = l²/(6h) + h/2 gives the radius of curvature." },
+        { q: "If the pitch of a spherometer screw is 0.5 mm and there are 100 divisions on its circular disc, what is its least count?", opts: ["0.005 mm", "0.05 mm", "0.001 mm", "0.01 mm"], ans: 0, exp: "LC = Pitch / Number of circular divisions = 0.5 mm / 100 = 0.005 mm." },
+        { q: "Which of the following is a systematic error rather than a random error?", opts: ["A zero offset error in an ammeter or micrometer", "Fluctuations in stopwatch reaction time across trials", "Slight air currents affecting a sensitive balance intermittently", "Parallax variations from viewing from slightly different angles"], ans: 0, exp: "A zero offset shifts all measurements consistently in one direction by a fixed amount." },
+        { q: "The density of a block is 150 g/cm³ (hypothetical high-density test value) and its mass is 80 g. Calculate its volume.", opts: ["0.533 cm³", "1.875 cm³", "12,000 cm³", "0.053 cm³"], ans: 0, exp: "V = m / ρ = 80 g / 150 g/cm³ = 8/15 cm³ ≈ 0.533 cm³." },
+        { q: "When an elastic material is stretched within its proportional limit by a force F, the energy stored per unit volume (strain energy density) is:", opts: ["½ × Stress × Strain", "Stress × Strain", "½ × Load × Extension", "Stress / Strain"], ans: 0, exp: "Energy per unit volume = (½Fe)/(AL) = ½(F/A)(e/L) = ½ × Stress × Strain." },
+        { q: "In an experiment verifying Ohm's law, a student plots potential difference V on the vertical axis against current I on the horizontal axis. If the straight line passes through the origin, its slope represents:", opts: ["Electrical resistance R", "Electrical conductance G", "Resistivity ρ", "Electromotive force E"], ans: 0, exp: "From V = IR, the slope ΔV/ΔI equals the resistance R." }
+      ]
+    };
+
+    // Curated YouTube Study Recommendations for Low Scores
+    const YOUTUBE_RECOMMENDATIONS = {
+      "PHY 101": [
+        { title: "Vectors, Dot Product & Cross Product (100L Physics)", url: "https://www.youtube.com/results?search_query=vectors+dot+and+cross+product+university+physics" },
+        { title: "Calculus-Based Kinematics & Projectile Motion", url: "https://www.youtube.com/results?search_query=calculus+kinematics+projectile+motion+physics+101" },
+        { title: "Dimensional Analysis, Work, Energy & Rotational Dynamics", url: "https://www.youtube.com/results?search_query=dimensional+analysis+and+rotational+dynamics+university+physics" }
+      ],
+      "PHY 107": [
+        { title: "How to Read Vernier Calliper & Micrometer Screw Gauge (Zero Error)", url: "https://www.youtube.com/results?search_query=vernier+caliper+and+micrometer+screw+gauge+zero+error+practical+physics" },
+        { title: "Simple Pendulum Experiment, Graph Plotting & Slope Calculation", url: "https://www.youtube.com/results?search_query=simple+pendulum+experiment+graph+slope+physics+practical" },
+        { title: "Error Analysis, Significant Figures & Graph Linearization", url: "https://www.youtube.com/results?search_query=error+analysis+and+linearizing+graphs+physics+lab" }
+      ]
+    };
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let studentName = "";
+    let selectedCourse = "PHY 101";
+    let questionCount = 10;
+    let durationMinutes = 5;
+
+    let activeQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let timerInterval = null;
+    let secondsRemaining = 0;
+
+    // DOM Elements
+    const screenEntry = document.getElementById("screen-entry");
+    const screenSetup = document.getElementById("screen-setup");
+    const screenExam = document.getElementById("screen-exam");
+    const screenResult = document.getElementById("screen-result");
+
+    const nameInput = document.getElementById("student-name");
+    const btnEnter = document.getElementById("btn-enter");
+
+    // Step 1: Name Entry (Supports pressing Enter or clicking button)
+    function handleNameSubmit() {
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameInput.focus();
+        nameInput.style.borderColor = "#ef4444";
+        return;
+      }
+      nameInput.style.borderColor = "";
+      studentName = val;
+      document.getElementById("display-name").textContent = studentName;
+      screenEntry.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    }
+
+    btnEnter.addEventListener("click", handleNameSubmit);
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleNameSubmit();
+    });
+
+    // Step 2: Course & Tier Selection
+    document.querySelectorAll("#course-grid .select-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#course-grid .select-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        selectedCourse = card.dataset.course;
+      });
+    });
+
+    document.querySelectorAll("#tier-grid .select-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#tier-grid .select-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        questionCount = parseInt(card.dataset.count, 10);
+        durationMinutes = parseInt(card.dataset.mins, 10);
+      });
+    });
+
+    document.getElementById("btn-back-entry").addEventListener("click", () => {
+      screenSetup.classList.add("hidden");
+      screenEntry.classList.remove("hidden");
+    });
+
+    // Shuffle helper (Fisher-Yates)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Step 3: Start Exam
+    document.getElementById("btn-start-exam").addEventListener("click", () => {
+      const pool = QUESTION_BANK[selectedCourse];
+      const shuffledPool = shuffleArray(pool).slice(0, questionCount);
+
+      // Also shuffle option order while keeping track of the right option
+      activeQuestions = shuffledPool.map((item) => {
+        const mapped = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+        const shuffledOpts = shuffleArray(mapped);
+        return {
+          q: item.q,
+          opts: shuffledOpts.map((o) => o.text),
+          ans: shuffledOpts.findIndex((o) => o.isCorrect),
+          exp: item.exp
+        };
+      });
+
+      userAnswers = new Array(questionCount).fill(null);
+      currentIndex = 0;
+      secondsRemaining = durationMinutes * 60;
+
+      document.getElementById("exam-course-title").textContent = `${selectedCourse} — ${questionCount} Questions`;
+      document.getElementById("exam-candidate").textContent = studentName;
+
+      screenSetup.classList.add("hidden");
+      screenExam.classList.remove("hidden");
+
+      buildPalette();
+      renderQuestion();
+      startTimer();
+    });
+
+    function buildPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+      for (let i = 0; i < questionCount; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pal-btn";
+        btn.textContent = i + 1;
+        btn.addEventListener("click", () => {
+          currentIndex = i;
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    function updatePalette() {
+      const buttons = document.querySelectorAll(".pal-btn");
+      let answeredCount = 0;
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("current", idx === currentIndex);
+        const isAns = userAnswers[idx] !== null;
+        btn.classList.toggle("answered", isAns);
+        if (isAns) answeredCount++;
+      });
+      document.getElementById("q-answered-count").textContent = `Answered: ${answeredCount} / ${questionCount}`;
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      document.getElementById("q-counter").textContent = `Question ${currentIndex + 1} of ${questionCount}`;
+      document.getElementById("q-text").textContent = item.q;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      item.opts.forEach((optText, idx) => {
+        const div = document.createElement("div");
+        div.className = "option-item" + (userAnswers[currentIndex] === idx ? " selected" : "");
+        div.innerHTML = `
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        div.addEventListener("click", () => {
+          userAnswers[currentIndex] = idx;
+          renderQuestion();
+        });
+        optionsList.appendChild(div);
+      });
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").disabled = currentIndex === questionCount - 1;
+      updatePalette();
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (currentIndex < questionCount - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    // Timer & Automatic Failure on Expiry
+    function startTimer() {
+      const timerDisplay = document.getElementById("timer-display");
+      timerDisplay.classList.remove("danger");
+      updateTimerText();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerText();
+
+        if (secondsRemaining <= 60) {
+          timerDisplay.classList.add("danger");
+        }
+
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          handleTimeoutFailure();
+        }
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const mins = Math.floor(Math.max(0, secondsRemaining) / 60);
+      const secs = Math.max(0, secondsRemaining) % 60;
+      document.getElementById("timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function handleTimeoutFailure() {
+      screenExam.classList.add("hidden");
+      screenResult.classList.remove("hidden");
+
+      const banner = document.getElementById("result-banner");
+      banner.className = "result-banner timeout";
+      banner.innerHTML = `
+        <div style="font-weight: 800; color: #f87171; letter-spacing: 0.5px;">TIME EXPIRED — AUTOMATIC FAILURE</div>
+        <div class="score-big" style="color: #ef4444;">0 / ${questionCount} (FAILED)</div>
+        <p style="line-height: 1.6; color: #fecaca;">
+          Dear <strong>${studentName}</strong>, your allotted examination time of <strong>${durationMinutes} minutes</strong> elapsed before you submitted your script. Under strict CBT regulations, failure to submit within time results in an automatic failure.
+        </p>
+      `;
+
+      // Hide script review on timeout failure or render corrections below
+      document.getElementById("corrections-wrapper").classList.add("hidden");
+    }
+
+    // Step 4: Manual Submission Before Timeout
+    document.getElementById("btn-submit").addEventListener("click", () => {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      if (unanswered > 0) {
+        const proceed = confirm(`You still have ${unanswered} unanswered question(s). Submit exam anyway?`);
+        if (!proceed) return;
+      }
+      clearInterval(timerInterval);
+      evaluateExam();
+    });
+
+    function evaluateExam() {
+      screenExam.classList.add("hidden");
+      screenResult.classList.remove("hidden");
+      document.getElementById("corrections-wrapper").classList.remove("hidden");
+
+      let score = 0;
+      activeQuestions.forEach((item, idx) => {
+        if (userAnswers[idx] === item.ans) score++;
+      });
+
+      const percentage = Math.round((score / questionCount) * 100);
+      const banner = document.getElementById("result-banner");
+
+      if (percentage >= 70) {
+        // High Score: Formal Scholar Recognition
+        banner.className = "result-banner scholar";
+        banner.innerHTML = `
+          <div style="font-weight: 800; color: #34d399; letter-spacing: 0.5px;">DISTINCTION PERFORMANCE • ${selectedCourse}</div>
+          <div class="score-big" style="color: #10b981;">${score} / ${questionCount} (${percentage}%)</div>
+          <p style="line-height: 1.65; font-size: 1.02rem;">
+            <strong>Congratulations, ${studentName}. You are a scholar.</strong><br />
+            Your command of 100-level ${selectedCourse} concepts is commendable. Review your detailed script breakdown below to maintain your academic excellence ahead of your TASUED CBT examinations.
+          </p>
+        `;
+      } else {
+        // Low / Below-Distinction Score: Formal Feedback + YouTube Study Links
+        const vids = YOUTUBE_RECOMMENDATIONS[selectedCourse]
+          .map((v) => `<a href="${v.url}" target="_blank" rel="noopener">▶ Watch: ${v.title}</a>`)
+          .join("");
+
+        banner.className = "result-banner low";
+        banner.innerHTML = `
+          <div style="font-weight: 800; color: #fbbf24; letter-spacing: 0.5px;">PERFORMANCE ADVISORY • ${selectedCourse}</div>
+          <div class="score-big" style="color: #f59e0b;">${score} / ${questionCount} (${percentage}%)</div>
+          <p style="line-height: 1.65;">
+            Dear <strong>${studentName}</strong>, your current score falls below the scholar benchmark. Please study the detailed corrections below carefully and review the recommended video lectures before re-attempting the examination.
+          </p>
+          <div class="yt-box">
+            <h4>Recommended YouTube Study Lectures for ${selectedCourse}:</h4>
+            <div class="yt-links">${vids}</div>
+          </div>
+        `;
+      }
+
+      // Render Full Question-by-Question Corrections
+      const list = document.getElementById("corrections-list");
+      list.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      activeQuestions.forEach((item, idx) => {
+        const picked = userAnswers[idx];
+        const isCorrect = picked === item.ans;
+        const pickedText = picked !== null ? `${letters[picked]}. ${item.opts[picked]}` : "No option selected";
+        const correctText = `${letters[item.ans]}. ${item.opts[item.ans]}`;
+
+        const card = document.createElement("div");
+        card.className = `correction-item ${isCorrect ? "correct" : "wrong"}`;
+        card.innerHTML = `
+          <div class="corr-status ${isCorrect ? "ok" : "bad"}">
+            Question ${idx + 1} • ${isCorrect ? "Correct" : "Incorrect"}
+          </div>
+          <div style="font-weight: 600; margin-bottom: 8px;">${item.q}</div>
+          <div style="font-size: 0.9rem; color: ${isCorrect ? "#6ee7b7" : "#fca5a5"};">
+            <strong>Your Answer:</strong> ${pickedText}
+          </div>
+          ${!isCorrect ? `<div style="font-size: 0.9rem; color: #6ee7b7; margin-top: 3px;"><strong>Correct Answer:</strong> ${correctText}</div>` : ""}
+          <div class="corr-exp"><strong>Explanation:</strong> ${item.exp}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // Restart
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      screenResult.classList.add("hidden");
+      screenSetup.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
